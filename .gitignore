@@ -1,0 +1,6 @@
+.nextflow*
+work/
+results/
+.nf-test/
+__pycache__/
+.DS_Store

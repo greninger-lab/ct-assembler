@@ -1,0 +1,91 @@
+{
+    "name": "ct-assembler",
+    "repos": {
+        "https://github.com/nf-core/modules.git": {
+            "modules": {
+                "nf-core": {
+                    "bcftools/consensus": {
+                        "branch": "master",
+                        "git_sha": "2efa3f86f20c99d23a231d631a94badde8e3501c",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/bcftools/consensus/bcftools-consensus.diff"
+                    },
+                    "bowtie2/align": {
+                        "branch": "master",
+                        "git_sha": "2d20463181b1c38981a02e90d3084b5f9fa8d540",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/bowtie2/align/bowtie2-align.diff"
+                    },
+                    "bowtie2/build": {
+                        "branch": "master",
+                        "git_sha": "666652151335353eef2fcd58880bcef5bc2928e1",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/bowtie2/build/bowtie2-build.diff"
+                    },
+                    "gatk4/haplotypecaller": {
+                        "branch": "master",
+                        "git_sha": "1999eff2c530b2b185a25cc42117a1686f09b685",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/gatk4/haplotypecaller/gatk4-haplotypecaller.diff"
+                    },
+                    "kraken2/kraken2": {
+                        "branch": "master",
+                        "git_sha": "0e9cb409c32d3ec4f0d3804588e4778971c09b7e",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/kraken2/kraken2/kraken2-kraken2.diff"
+                    },
+                    "picard/markduplicates": {
+                        "branch": "master",
+                        "git_sha": "49f4e50534fe4b64101e62ea41d5dc43b1324358",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/picard/markduplicates/picard-markduplicates.diff"
+                    },
+                    "seqkit/stats": {
+                        "branch": "master",
+                        "git_sha": "666652151335353eef2fcd58880bcef5bc2928e1",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/seqkit/stats/seqkit-stats.diff"
+                    },
+                    "spades": {
+                        "branch": "master",
+                        "git_sha": "7856059a332d5d79c7de61221c88f2fb1efae1f4",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/spades/spades.diff"
+                    },
+                    "trimmomatic": {
+                        "branch": "master",
+                        "git_sha": "666652151335353eef2fcd58880bcef5bc2928e1",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/trimmomatic/trimmomatic.diff"
+                    },
+                    "unicycler": {
+                        "branch": "master",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "installed_by": [
+                            "modules"
+                        ],
+                        "patch": "modules/nf-core/unicycler/unicycler.diff"
+                    }
+                }
+            }
+        }
+    }
+}

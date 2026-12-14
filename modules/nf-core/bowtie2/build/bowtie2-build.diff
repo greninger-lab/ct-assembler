@@ -1,0 +1,12 @@
+Changes in module 'nf-core/bowtie2/build'
+--- modules/nf-core/bowtie2/build/main.nf
++++ modules/nf-core/bowtie2/build/main.nf
+@@ -1,8 +1,6 @@
+ process BOWTIE2_BUILD {
+     tag "$fasta"
+     label 'process_high'
+-
+-    conda "${moduleDir}/environment.yml"
+     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+         'https://depot.galaxyproject.org/singularity/bowtie2:2.5.2--py39h6fed5c7_0' :
+         'biocontainers/bowtie2:2.5.2--py39h6fed5c7_0' }"

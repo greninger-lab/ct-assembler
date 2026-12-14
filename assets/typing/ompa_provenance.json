@@ -1,0 +1,38 @@
+{
+  "database_version": "2026-12-09",
+  "source": "Reviewed NCBI GenBank accession-version records",
+  "reference_records": 33,
+  "reviewed_records": 34,
+  "quarantined_records": 1,
+  "unique_sequences": 31,
+  "genovars": [
+    "A",
+    "B",
+    "Ba",
+    "C",
+    "D",
+    "Da",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "Ia",
+    "J",
+    "Ja",
+    "K",
+    "L1",
+    "L2",
+    "L2a",
+    "L2b",
+    "L3"
+  ],
+  "cross_genovar_identical_sequences": [],
+  "curation_sha256": "ff18a819ea0d592f8f42ee23ff8098ccae78a016234f25aca0ecd0d00f790ac0",
+  "policy": "Reviewed labels and CDS boundaries; complete unambiguous ORFs; aliases retained. L2c is a reference variant within L2, not a separately asserted ompA serovar. No inferred labels from this pipeline are admitted.",
+  "files": {
+    "ompa_references.fasta": "666e583ddf76264e6cab25038a23e400556a94740d2de640354857014da16a6c",
+    "ompa_quarantined.fasta": "769f2df9eca57e499cb8fdd9b149f19dd015a4d702cece5769aabe0d65c3e9cc",
+    "ompa_manifest.tsv": "1a6ebd25e1c8278908fdc3e406539784ebc0990bb508e22a6053a2ebfc9f187d"
+  }
+}

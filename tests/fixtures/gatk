@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""TEST ONLY: use bcftools as a caller stand-in to validate workflow routing without GATK."""
+import subprocess
+import sys
+
+args = sys.argv[1:]
+if '--version' in args:
+    print('TEST STAND-IN: bcftools, not GATK')
+    sys.exit(0)
+if 'HaplotypeCaller' not in args:
+    raise SystemExit('Unsupported stand-in invocation')
+value = lambda name: args[args.index(name) + 1]
+first = subprocess.Popen(['bcftools', 'mpileup', '-f', value('--reference'),
+    '-q', value('--minimum-mapping-quality'), '-Q', value('--min-base-quality-score'),
+    '-a', 'FORMAT/AD,FORMAT/DP', '-d', '10000', '-Ou', value('--input')], stdout=subprocess.PIPE)
+second = subprocess.run(['bcftools', 'call', '--ploidy', '1', '-mv', '-Oz', '-o', value('--output')],
+                        stdin=first.stdout)
+first.stdout.close()
+if first.wait() or second.returncode:
+    raise SystemExit('bcftools stand-in failed')
+subprocess.run(['bcftools', 'index', '--tbi', value('--output')], check=True)

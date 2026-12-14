@@ -1,0 +1,12 @@
+Changes in module 'nf-core/picard/markduplicates'
+--- modules/nf-core/picard/markduplicates/main.nf
++++ modules/nf-core/picard/markduplicates/main.nf
+@@ -1,8 +1,6 @@
+ process PICARD_MARKDUPLICATES {
+     tag "$meta.id"
+     label 'process_medium'
+-
+-    conda "${moduleDir}/environment.yml"
+     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+         'https://depot.galaxyproject.org/singularity/picard:3.3.0--hdfd78af_0' :
+         'biocontainers/picard:3.3.0--hdfd78af_0' }"

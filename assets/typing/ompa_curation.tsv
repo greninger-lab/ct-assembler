@@ -1,0 +1,35 @@
+accession_version	genovar	variant_label	cds_start_0based	label_basis	source_url	status	quarantine_reason	genovar_evidence_url	genovar_evidence_sequence_sha256
+DQ064279.1	A	A		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064279.1	approved			
+M33636.1	B	B		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/M33636.1	approved			
+DQ064282.1	Ba	Ba		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064282.1	approved			
+AF352789.1	C	C		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF352789.1	approved			
+DQ064284.1	D	D		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064284.1	approved			
+X62921.1	Da	Da		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/X62921.1	approved			
+HE601870.1	E	E	779604	GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/HE601870.1	approved			
+DQ064287.1	F	F		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064287.1	approved			
+DQ064299.1	G	G		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064299.1	approved			
+AF063200.2	I	I		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF063200.2	approved			
+AF202456.1	Ia	Ia		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF202456.1	approved			
+AF063202.2	J	J		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF063202.2	approved			
+AF202458.1	Ja	Ja		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF202458.1	approved			
+AF063204.2	K	K		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF063204.2	approved			
+DQ064294.1	L1	L1		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064294.1	approved			
+HE601956.1	L2b	L2b	775827	GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/HE601956.1	approved			
+HE601955.1	L3	L3	776235	GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/HE601955.1	approved			
+DQ064280.1	B	B		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064280.1	quarantined	Source strain/serovar label conflicts with legacy ompA prototype assignment; requires independent genovar-label review (PubMed 16369014), not automatic relabeling		
+DQ064281.1	B	B		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064281.1	approved			
+DQ064283.1	C	C		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064283.1	approved			
+DQ064285.1	Da	Da		Literature-reviewed ompA Da genotype: D/IC-Cal8 is described as a Da reference (Da2) in PMID 15071019. Full CDS is identical to the independently published X62920.1 reference; D remains the historical source strain/serovar label, preserved in record metadata.	https://www.ncbi.nlm.nih.gov/nuccore/DQ064285.1	approved		https://pmc.ncbi.nlm.nih.gov/articles/PMC387550/	0ff897b6a5dde90dee732fbeb2b773e1b543ab51d8c5d0d3f335abad5bd69056
+DQ064286.1	E	E		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064286.1	approved			
+DQ064288.1	G	G		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064288.1	approved			
+DQ064289.1	H	H		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064289.1	approved			
+DQ064290.1	I	I		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064290.1	approved			
+DQ064291.1	Ia	Ia		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064291.1	approved			
+DQ064292.1	J	J		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064292.1	approved			
+DQ064293.1	K	K		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064293.1	approved			
+DQ064295.1	L2	L2		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064295.1	approved			
+DQ064296.1	L3	L3		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064296.1	approved			
+DQ064297.1	B	B		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064297.1	approved			
+DQ064298.1	C	C		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/DQ064298.1	approved			
+AF304858.1	L2a	L2a		GenBank source strain/serotype or record title	https://www.ncbi.nlm.nih.gov/nuccore/AF304858.1	approved			
+CP002024.1	L2	L2c	58635	GenBank source strain/serotype or record title; L2c is retained as a reference variant of L2, not a new serovar	https://www.ncbi.nlm.nih.gov/nuccore/CP002024.1	approved			

@@ -1,0 +1,65 @@
+Changes in module 'nf-core/kraken2/kraken2'
+--- modules/nf-core/kraken2/kraken2/main.nf
++++ modules/nf-core/kraken2/kraken2/main.nf
+@@ -2,14 +2,13 @@
+     tag "$meta.id"
+     label 'process_high'
+ 
+-    conda "${moduleDir}/environment.yml"
+     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+         'https://depot.galaxyproject.org/singularity/mulled-v2-8706a1dd73c6cc426e12dd4dd33a5e917b3989ae:c8cbdc8ff4101e6745f8ede6eb5261ef98bdaff4-0' :
+-        'biocontainers/mulled-v2-8706a1dd73c6cc426e12dd4dd33a5e917b3989ae:c8cbdc8ff4101e6745f8ede6eb5261ef98bdaff4-0' }"
++        'quay.io/biocontainers/mulled-v2-8706a1dd73c6cc426e12dd4dd33a5e917b3989ae:c8cbdc8ff4101e6745f8ede6eb5261ef98bdaff4-0' }"
+ 
+     input:
+     tuple val(meta), path(reads)
+-    path  db
++    val db
+     val save_output_fastqs
+     val save_reads_assignment
+ 
+@@ -24,6 +23,7 @@
+     task.ext.when == null || task.ext.when
+ 
+     script:
++    def db_arg = "'" + db.toString().replace("'", /'"'"'/) + "'"
+     def args = task.ext.args ?: ''
+     def prefix = task.ext.prefix ?: "${meta.id}"
+     def paired       = meta.single_end ? "" : "--paired"
+@@ -36,7 +36,7 @@
+ 
+     """
+     kraken2 \\
+-        --db $db \\
++        --db ${db_arg} \\
+         --threads $task.cpus \\
+         --report ${prefix}.kraken2.report.txt \\
+         --gzip-compressed \\
+@@ -47,6 +47,15 @@
+         $args \\
+         $reads
+ 
++    # Kraken2 omits some output files when it receives zero reads.
++    # Preserve the sample after a successful classification, including empty streams.
++    touch ${prefix}.kraken2.report.txt
++    if [ "$save_reads_assignment" == "true" ]; then
++        touch ${prefix}.kraken2.classifiedreads.txt
++    fi
++    if [ "$save_output_fastqs" == "true" ]; then
++        touch ${meta.single_end ? "${prefix}.classified.fastq ${prefix}.unclassified.fastq" : "${prefix}.classified_1.fastq ${prefix}.classified_2.fastq ${prefix}.unclassified_1.fastq ${prefix}.unclassified_2.fastq"}
++    fi
+     $compress_reads_command
+ 
+     cat <<-END_VERSIONS > versions.yml
+diff --git modules/nf-core/kraken2/kraken2/environment.yml modules/nf-core/kraken2/kraken2/environment.yml
+deleted file mode 100644
+--- modules/nf-core/kraken2/kraken2/environment.yml
++++ /dev/null
+@@ -1,7 +0,0 @@
+-channels:
+-  - conda-forge
+-  - bioconda
+-dependencies:
+-  - "bioconda::kraken2=2.1.3"
+-  - "coreutils=9.4"
+-  - "pigz=2.8"

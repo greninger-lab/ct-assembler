@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Annotation test double; validate invocation and export the submitted consensus unchanged."""
+import json
+from pathlib import Path
+import sys
+
+if '--version' in sys.argv:
+    print('bakta test-fixture')
+    raise SystemExit(0)
+for flag in ['--db', '--output', '--prefix', '--threads', '--genus', '--species', '--partial', '--keep-contig-headers']:
+    assert flag in sys.argv, flag
+assert sys.argv[sys.argv.index('--genus')+1]=='Chlamydia'
+assert sys.argv[sys.argv.index('--species')+1]=='trachomatis'
+assert Path(sys.argv[sys.argv.index('--db')+1]).is_dir(), 'Database value is not visible inside the container'
+prefix=sys.argv[sys.argv.index('--prefix')+1]
+out=Path(sys.argv[sys.argv.index('--output')+1]); out.mkdir(exist_ok=True)
+source=Path(sys.argv[-1]); records={}
+for line in source.read_text().splitlines():
+    if line.startswith('>'): name=line[1:].split()[0];records[name]=''
+    else: records[name]+=line.strip()
+assert records and all(set(seq) != {'N'} for seq in records.values())
+assert all(name == prefix or name.startswith(prefix + '_') for name in records), 'Annotation IDs must use the sample name'
+(out/f'{prefix}.fna').write_text(source.read_text())
+features=[{'type':'cds','sequence':next(iter(records)), 'hypothetical':True}, {'type':'tRNA'}, {'type':'rRNA'}]
+(out/f'{prefix}.json').write_text(json.dumps(dict(sequences=[{'id':name,'length':len(seq)} for name,seq in records.items()],features=features,version={'bakta':'test-fixture'})))
+(out/f'{prefix}.gbff').write_text(''.join(f'LOCUS       {name} {len(seq)} bp DNA\nORIGIN\n        1 {seq.lower()}\n//\n' for name,seq in records.items()))
+(out/f'{prefix}.gff3').write_text('##gff-version 3\n')
+for extension in ['faa','ffn','tsv','txt']:
+    (out/f'{prefix}.{extension}').write_text('Synthetic annotation test fixture\n')
