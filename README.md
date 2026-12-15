@@ -12,7 +12,7 @@ A Nextflow pipeline for assembling, annotating and typing *Chlamydia trachomatis
 6. **Call common-reference variants.** An independent mapping branch uses NC_000117.1 and haploid GATK or optional GPU Parabricks. These VCF coordinates are shared across samples; hybrid-polishing VCFs use each sample's assembly template.
 7. **Annotate, type and report.** Bakta annotates eligible consensuses. Independent analyses assign *ompA* genovar, chromosome/plasmid MLST and closest-genome matches, and screen intermediate alleles. Outputs include separate chromosome/plasmid annotations and matching BAMs, sample PDFs and a final summary TSV.
 
-Here, **hybrid** means combining de novo contigs with a reference template; the pipeline supplies short reads only. No phylogenetic tree is generated.
+Here, **hybrid** means combining de novo contigs with a reference template; the pipeline supplies short reads only.
 
 ## Run
 
