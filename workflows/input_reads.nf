@@ -76,6 +76,7 @@ def directory_entry(id, files, truncate) {
         mates[mate] = path
     }
     if (!mates.containsKey(1) || !mates.containsKey(2)) error "Missing R1 or R2 for '${id}'"
-    def clean = truncate ? id.replaceAll(/_S\d+(?:_L\d+.*)?$/, '') : id
+    // Preserve the Illumina sample identifier so replicate libraries stay distinct.
+    def clean = truncate ? id.replaceAll(/(_S\d+)(?:_L\d+.*)?$/, '$1') : id
     [checked_id(clean), [mates[1], mates[2]]]
 }

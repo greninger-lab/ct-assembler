@@ -50,9 +50,18 @@ class InputReadsTests(unittest.TestCase):
         self.pair('terminal_S42', style='')
         self.pair('keep_S42_suffix')
         rows = self.run_input('--indir',self.reads)
-        self.assertEqual(set(rows),{'CHIR-018C','CHIR_022C','V402426844','terminal','keep_S42_suffix'})
-        self.assertEqual(rows['CHIR-018C']['reads'],['CHIR-018C_S84_L001_R1_001.fastq.gz','CHIR-018C_S84_L001_R2_001.fastq.gz'])
+        self.assertEqual(set(rows),{'CHIR-018C_S84','CHIR_022C_S50','V402426844','terminal_S42','keep_S42_suffix'})
+        self.assertEqual(rows['CHIR-018C_S84']['reads'],['CHIR-018C_S84_L001_R1_001.fastq.gz','CHIR-018C_S84_L001_R2_001.fastq.gz'])
         self.assertFalse(rows['V402426844']['single_end'])
+
+    def test_replicate_sample_identifiers_remain_unique(self):
+        self.pair('CHIR-019C_S29_L001', suffix='_001')
+        self.pair('CHIR_019C_S55_L001', suffix='_001')
+        self.pair('same_sample_S29_L001', suffix='_001')
+        self.pair('same_sample_S55_L001', suffix='_001')
+        rows = self.run_input('--indir',self.reads)
+        self.assertEqual(set(rows),{'CHIR-019C_S29','CHIR_019C_S55','same_sample_S29','same_sample_S55'})
+        self.assertEqual(rows['same_sample_S29']['reads'],['same_sample_S29_L001_R1_001.fastq.gz','same_sample_S29_L001_R2_001.fastq.gz'])
 
     def test_truncation_can_be_disabled(self):
         self.pair('sample_S1_L001')
@@ -63,7 +72,7 @@ class InputReadsTests(unittest.TestCase):
     def test_colliding_truncated_names_fail(self):
         self.pair('sample_S1_L001')
         self.pair('sample_S1_L002')
-        self.run_input('--indir',self.reads,error="Duplicate sample name 'sample'")
+        self.run_input('--indir',self.reads,error="Duplicate sample name 'sample_S1'")
 
     def test_orphan_is_not_silently_ignored(self):
         self.pair('good')

@@ -17,7 +17,7 @@ nextflow run . --input_csv samplesheet.csv --outdir results -profile docker
 Input:    --indir directory (default: ../fastq relative to the pipeline)
           --input_csv CSV with sample,fastq_1,fastq_2 columns (overrides --indir)
           --input is an alias for --input_csv
-          --truncate_sample_names false (keep directory-derived _S##/_L### suffixes)
+          --truncate_sample_names false (keep lane and subsequent directory-derived suffixes)
 Optional: --fasta reference.fasta (common variant reference; default: NC_000117.1)
           --assembly_method hybrid (default; use reference for the original method)
           --denovo_assembler spades (default; alternative: unicycler)
@@ -63,7 +63,7 @@ Optional: --fasta reference.fasta (common variant reference; default: NC_000117.
           --mixed_detection_enabled false
 
 Directory mode pairs *_R{1,2}.fastq.gz or *_{1,2}.fastq.gz, optionally with
-_001 before .fastq.gz. Names are truncated after terminal _S## or _S##_L###.
+_001 before .fastq.gz. Names retain _S##; lane and subsequent suffixes are removed.
 CSV IDs are preserved; leave fastq_2 empty for single-end reads. Relative
 CSV read paths resolve against the samplesheet directory. Use -resume to reuse tasks.
 '''

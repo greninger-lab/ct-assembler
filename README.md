@@ -40,7 +40,7 @@ To resume, repeat your command with **`-resume`** and the same work directory. C
 
 ## Inputs
 
-**Directory mode:** `--indir` discovers nonrecursive paired `.fastq.gz` files ending in `_R1`/`_R2` or `_1`/`_2`, optionally followed by `_001`. Mate suffixes are removed from sample IDs. With default name truncation, `CHIR-018C_S84_L001_R1_001.fastq.gz` becomes `CHIR-018C`; `--truncate_sample_names false` preserves `CHIR-018C_S84_L001`. Missing mates and duplicate IDs are rejected. Combine lanes beforehand or preserve lane-specific IDs. Without an explicit input, the directory defaults to `../fastq` relative to the pipeline.
+**Directory mode:** `--indir` discovers nonrecursive paired `.fastq.gz` files ending in `_R1`/`_R2` or `_1`/`_2`, optionally followed by `_001`. Mate suffixes are removed from sample IDs. Default name truncation retains the Illumina sample identifier: `CHIR-018C_S84_L001_R1_001.fastq.gz` becomes `CHIR-018C_S84`. Lane and subsequent suffixes are removed; libraries such as `CHIR_019C_S29` and `CHIR_019C_S55` remain distinct. Hyphens and underscores are preserved; `--truncate_sample_names false` preserves `CHIR-018C_S84_L001`. Missing mates and duplicate IDs are rejected. Multiple lanes with the same sample identifier still collide: combine lanes beforehand or preserve lane-specific IDs. Without an explicit input, the directory defaults to `../fastq` relative to the pipeline.
 
 **CSV mode:** `--input_csv` takes precedence over `--indir`; `--input` is a CSV alias. Use one row per sample with these required columns:
 
