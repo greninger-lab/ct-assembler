@@ -11,8 +11,8 @@ workflow {
         log.info '''
 ct-assembler: Chlamydia trachomatis hybrid-reference assembly and common-reference variant calling
 
-nextflow run . --indir /path/to/fastqs --outdir results -profile docker
-nextflow run . --input_csv samplesheet.csv --outdir results -profile docker
+nextflow run greninger-lab/ct-assembler -r main --indir /path/to/fastqs --outdir results -profile docker
+nextflow run greninger-lab/ct-assembler -r main --input_csv samplesheet.csv --outdir results -profile docker
 
 Input:    --indir directory (default: ../fastq relative to the pipeline)
           --input_csv CSV with sample,fastq_1,fastq_2 columns (overrides --indir)

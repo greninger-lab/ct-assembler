@@ -18,20 +18,22 @@ Here, **hybrid** means combining de novo contigs with a reference template; the 
 
 Install **Nextflow ≥24.10**, a compatible Java runtime and Docker. Singularity and Apptainer profiles are also available. Container images are pinned; Conda execution is not supported.
 
-From the repository root, after configuring database mounts:
+After configuring database mounts, run the published GitHub pipeline from your analysis directory. Nextflow downloads and caches the repository:
 
 ```bash
-nextflow run . --indir /path/to/fastqs --outdir results -profile docker
+nextflow run greninger-lab/ct-assembler -r main --indir /path/to/fastqs --outdir results -profile docker
 # Or use a samplesheet:
-nextflow run . --input_csv samplesheet.csv --outdir results -profile docker
+nextflow run greninger-lab/ct-assembler -r main --input_csv samplesheet.csv --outdir results -profile docker
 ```
+
+`-r main` selects the current development branch; use a commit or release tag for a fixed revision. To run edited local code instead, use `nextflow run .` from the checkout root (or supply the checkout path).
 
 For AWS Batch, `docker_batch` loads `~/.nextflow/configs/batch.config`, which supplies the queue, AWS settings, work directory and container mounts. `--labName` defaults to `greninger`.
 
 ```bash
-nextflow run . --input_csv samplesheet.csv --outdir results -profile docker_batch
+nextflow run greninger-lab/ct-assembler -r main --input_csv samplesheet.csv --outdir results -profile docker_batch
 # Optional GPU caller for the common-reference branch:
-nextflow run . --input_csv samplesheet.csv --outdir results -profile docker_batch,parabricks
+nextflow run greninger-lab/ct-assembler -r main --input_csv samplesheet.csv --outdir results -profile docker_batch,parabricks
 ```
 
 CPU GATK is the default. The `parabricks` profile selects Parabricks **4.8.0-1**; in hybrid mode, chromosome polishing still uses CPU GATK. GPU tasks request one GPU, eight CPUs and 64 GB by default, configurable through `--parabricks_gpus`, `--parabricks_cpus` and `--parabricks_memory`. The shared Batch configuration selects the GPU queue; no queue or instance type is hard-coded here. Local GPU execution uses `-profile docker,parabricks` and requires a compatible NVIDIA runtime.
@@ -40,7 +42,7 @@ To resume, repeat your command with **`-resume`** and the same work directory. C
 
 ## Inputs
 
-**Directory mode:** `--indir` discovers nonrecursive paired `.fastq.gz` files ending in `_R1`/`_R2` or `_1`/`_2`, optionally followed by `_001`. Mate suffixes are removed from sample IDs. Default name truncation retains the Illumina sample identifier: `CHIR-018C_S84_L001_R1_001.fastq.gz` becomes `CHIR-018C_S84`. Lane and subsequent suffixes are removed; libraries such as `CHIR_019C_S29` and `CHIR_019C_S55` remain distinct. Hyphens and underscores are preserved; `--truncate_sample_names false` preserves `CHIR-018C_S84_L001`. Missing mates and duplicate IDs are rejected. Multiple lanes with the same sample identifier still collide: combine lanes beforehand or preserve lane-specific IDs. Without an explicit input, the directory defaults to `../fastq` relative to the pipeline.
+**Directory mode:** `--indir` discovers nonrecursive paired `.fastq.gz` files ending in `_R1`/`_R2` or `_1`/`_2`, optionally followed by `_001`. Mate suffixes are removed from sample IDs. Default name truncation retains the Illumina sample identifier: `CHIR-018C_S84_L001_R1_001.fastq.gz` becomes `CHIR-018C_S84`. Lane and subsequent suffixes are removed; libraries such as `CHIR_019C_S29` and `CHIR_019C_S55` remain distinct. Hyphens and underscores are preserved; `--truncate_sample_names false` preserves `CHIR-018C_S84_L001`. Missing mates and duplicate IDs are rejected. Multiple lanes with the same sample identifier still collide: combine lanes beforehand or preserve lane-specific IDs. Supply `--indir` or `--input_csv` explicitly for repository runs; the fallback `../fastq` is relative to the pipeline checkout, not your analysis directory.
 
 **CSV mode:** `--input_csv` takes precedence over `--indir`; `--input` is a CSV alias. Use one row per sample with these required columns:
 
@@ -97,7 +99,7 @@ The updater requires Python 3.9+, curl and Docker. Omit the key option for publi
 
 ## Main options
 
-Run `nextflow run . --help` for additional controls. These defaults are shared by capture and culture libraries; there is no automatic library-type classification.
+Run `nextflow run greninger-lab/ct-assembler -r main --help` for additional controls. These defaults are shared by capture and culture libraries; there is no automatic library-type classification.
 
 | Parameter | Default | Purpose |
 | --- | --- | --- |
